@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Traffic Monitor</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="brand">
+      <span class="logo">🚦</span>
+      <h1>Smart Traffic Monitor</h1>
+    </div>
+    <div id="conn-badge" class="badge disconnected">Connecting…</div>
+    <div id="clock"></div>
+  </header>
+
+  <!-- ── Stats Bar ──────────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stat-card" id="stat-total">
+      <span class="stat-label">Total Vehicles</span>
+      <span class="stat-value" id="total-count">0</span>
+    </div>
+    <div class="stat-card" id="stat-violations">
+      <span class="stat-label">Violations Today</span>
+      <span class="stat-value" id="violation-count">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Active Lanes</span>
+      <span class="stat-value">4</span>
+    </div>
+    <div class="stat-card" id="stat-emergency">
+      <span class="stat-label">Emergency</span>
+      <span class="stat-value" id="emergency-status">None</span>
+    </div>
+  </div>
+
+  <!-- ── Main Grid ──────────────────────────────────────────── -->
+  <main class="grid-4">
+    <div id="lane-0" class="lane-card">
+      <div class="lane-header">
+        <span class="lane-title">Lane 0</span>
+        <span class="signal-dot" id="sig-0">●</span>
+        <span class="sig-label" id="siglabel-0">RED</span>
+      </div>
+      <img id="frame-0" class="lane-frame" src="" alt="Lane 0" />
+      <div class="lane-footer">
+        <span>🚗 <b id="cnt-0">0</b></span>
+        <span>FPS <b id="fps-0">0</b></span>
+        <span id="plate-0" class="plate-tag"></span>
+      </div>
+    </div>
+
+    <div id="lane-1" class="lane-card">
+      <div class="lane-header">
+        <span class="lane-title">Lane 1</span>
+        <span class="signal-dot" id="sig-1">●</span>
+        <span class="sig-label" id="siglabel-1">RED</span>
+      </div>
+      <img id="frame-1" class="lane-frame" src="" alt="Lane 1" />
+      <div class="lane-footer">
+        <span>🚗 <b id="cnt-1">0</b></span>
+        <span>FPS <b id="fps-1">0</b></span>
+        <span id="plate-1" class="plate-tag"></span>
+      </div>
+    </div>
+
+    <div id="lane-2" class="lane-card">
+      <div class="lane-header">
+        <span class="lane-title">Lane 2</span>
+        <span class="signal-dot" id="sig-2">●</span>
+        <span class="sig-label" id="siglabel-2">RED</span>
+      </div>
+      <img id="frame-2" class="lane-frame" src="" alt="Lane 2" />
+      <div class="lane-footer">
+        <span>🚗 <b id="cnt-2">0</b></span>
+        <span>FPS <b id="fps-2">0</b></span>
+        <span id="plate-2" class="plate-tag"></span>
+      </div>
+    </div>
+
+    <div id="lane-3" class="lane-card">
+      <div class="lane-header">
+        <span class="lane-title">Lane 3</span>
+        <span class="signal-dot" id="sig-3">●</span>
+        <span class="sig-label" id="siglabel-3">RED</span>
+      </div>
+      <img id="frame-3" class="lane-frame" src="" alt="Lane 3" />
+      <div class="lane-footer">
+        <span>🚗 <b id="cnt-3">0</b></span>
+        <span>FPS <b id="fps-3">0</b></span>
+        <span id="plate-3" class="plate-tag"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Signal Timer Bar ───────────────────────────────────── -->
+  <section class="signal-section">
+    <h2>Signal Timers</h2>
+    <div class="signal-grid" id="signal-grid"></div>
+  </section>
+
+  <!-- ── Violations Log ─────────────────────────────────────── -->
+  <section class="violations-section">
+    <h2>🚨 Violation Log</h2>
+    <table id="violation-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Lane</th>
+          <th>Vehicle ID</th>
+          <th>Plate</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody id="violation-tbody"></tbody>
+    </table>
+  </section>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

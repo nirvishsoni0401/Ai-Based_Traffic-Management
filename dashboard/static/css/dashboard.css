@@ -1,0 +1,244 @@
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:   #22c55e;
+  --yellow:  #eab308;
+  --red:     #ef4444;
+  --bg:      #0f172a;
+  --surface: #1e293b;
+  --border:  #334155;
+  --text:    #e2e8f0;
+  --muted:   #94a3b8;
+  --accent:  #38bdf8;
+  --radius:  10px;
+  --gap:     12px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; flex: 1; }
+.logo  { font-size: 28px; }
+h1     { font-size: 20px; font-weight: 700; color: var(--accent); }
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.connected    { background: var(--green);  color: #fff; }
+.badge.disconnected { background: var(--red);    color: #fff; }
+
+#clock { font-size: 13px; color: var(--muted); min-width: 80px; text-align: right; }
+
+/* ── Stats Bar ───────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  gap: var(--gap);
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 120px;
+}
+
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+.stat-value { font-size: 26px; font-weight: 700; color: var(--accent); }
+
+/* ── 4-Lane Grid ─────────────────────────────────────────── */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  padding: 16px 20px;
+}
+
+.lane-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s;
+}
+
+.lane-card.green  { border-color: var(--green); }
+.lane-card.yellow { border-color: var(--yellow); }
+.lane-card.red    { border-color: var(--red); }
+.lane-card.emergency { box-shadow: 0 0 0 3px var(--yellow); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 6px rgba(234,179,8,.3); }
+}
+
+.lane-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0,0,0,.3);
+}
+
+.lane-title { font-weight: 700; font-size: 13px; flex: 1; }
+
+.signal-dot { font-size: 18px; transition: color .3s; }
+.signal-dot.GREEN  { color: var(--green); }
+.signal-dot.YELLOW { color: var(--yellow); animation: blink .8s step-start infinite; }
+.signal-dot.RED    { color: var(--red); }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.sig-label { font-size: 11px; font-weight: 700; }
+
+.lane-frame {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+.lane-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  background: rgba(0,0,0,.3);
+  font-size: 12px;
+}
+
+.plate-tag {
+  margin-left: auto;
+  font-family: monospace;
+  background: #0f172a;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ── Signal Section ──────────────────────────────────────── */
+.signal-section {
+  padding: 16px 20px;
+}
+
+.signal-section h2, .violations-section h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.sig-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.sig-card .sig-name  { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.sig-card .sig-state { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.sig-card .sig-state.GREEN  { color: var(--green); }
+.sig-card .sig-state.YELLOW { color: var(--yellow); }
+.sig-card .sig-state.RED    { color: var(--red); }
+.sig-card .sig-timer { font-size: 12px; color: var(--muted); }
+
+.sig-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.sig-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .5s linear;
+}
+.GREEN  .sig-bar-fill { background: var(--green); }
+.YELLOW .sig-bar-fill { background: var(--yellow); }
+.RED    .sig-bar-fill { background: var(--red); width: 100% !important; }
+
+/* ── Violations ──────────────────────────────────────────── */
+.violations-section {
+  padding: 16px 20px 30px;
+}
+
+#violation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#violation-table th {
+  background: var(--surface);
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+#violation-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+#violation-table tr:hover td { background: rgba(255,255,255,.03); }
+
+.violation-new {
+  animation: flash-row .6s ease-out;
+}
+
+@keyframes flash-row {
+  from { background: rgba(239,68,68,.25); }
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .grid-4, .signal-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid-4, .signal-grid { grid-template-columns: 1fr; }
+  .stats-bar { flex-wrap: wrap; }
+}
